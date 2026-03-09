@@ -1,0 +1,55 @@
+{
+  "name": "dashstudio",
+  "version": "0.1.0",
+  "description": "A standalone, publishable React component library for pixel-aesthetic dashboards.",
+  "type": "module",
+  "main": "dist/dashstudio.cjs.js",
+  "module": "dist/dashstudio.es.js",
+  "style": "dist/dashstudio.css",
+  "exports": {
+    ".": {
+      "import": "./dist/dashstudio.es.js",
+      "require": "./dist/dashstudio.cjs.js"
+    },
+    "./dist/dashstudio.css": "./dist/dashstudio.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "lint": "eslint src"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "recharts": ">=3.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.0",
+    "globals": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^3.0.0",
+    "vite": "^6.0.0"
+  },
+  "keywords": [
+    "react",
+    "dashboard",
+    "components",
+    "pixel",
+    "ui-library"
+  ],
+  "license": "MIT",
+  "author": "fauza <admin@fauza.dev>",
+  "repository": {
+    "type": "git",
+    "url": "https://codeberg.org/fauza/DashStudio.git"
+  }
+}
