@@ -451,11 +451,11 @@ export default function App() {
     {
       title: 'Components',
       items: [
-        { id: 'widgets', label: 'Widgets', icon: 'clipboard' },
-        { id: 'charts', label: 'Charts', icon: 'chart' },
-        { id: 'sidebar', label: 'Sidebar', icon: 'settings' },
-        { id: 'formulaires', label: 'Formulaires', icon: 'file' },
-        { id: 'interaction', label: 'Interaction', icon: 'eye' },
+        { id: 'widgets', label: 'Widgets', icon: 'clipboard', active: activeSection === 'widgets' },
+        { id: 'charts', label: 'Charts', icon: 'chart', active: activeSection === 'charts' },
+        { id: 'sidebar', label: 'Sidebar', icon: 'settings', active: activeSection === 'sidebar' },
+        { id: 'formulaires', label: 'Formulaires', icon: 'file', active: activeSection === 'formulaires' },
+        { id: 'interaction', label: 'Interaction', icon: 'eye', active: activeSection === 'interaction' },
       ],
     },
   ];
