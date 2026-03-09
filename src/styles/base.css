@@ -1,0 +1,91 @@
+/* ── CSS Variables ── */
+:root {
+  --bg: #1E1E20;
+  --card: #2A2A2D;
+  --accent: #FF5722;
+  --text: #E0E0E5;
+  --text-muted: #A0A0A5;
+  --text-dim: #6B6B70;
+  --border: #3A3A3D;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --grid: 8px;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* ── No shadows anywhere ── */
+* {
+  box-shadow: none !important;
+}
+
+/* ── Recharts overrides ── */
+.recharts-surface {
+  border-radius: 0 !important;
+}
+
+.recharts-curve {
+  stroke-linecap: square !important;
+  stroke-linejoin: miter !important;
+}
+
+.recharts-rectangle {
+  border-radius: 0 !important;
+}
+
+.recharts-tooltip-wrapper {
+  border-radius: 0 !important;
+}
+
+.recharts-default-tooltip {
+  border-radius: 0 !important;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-dim);
+}
+
+/* ── Pixel rendering for icons ── */
+.pixel-icon {
+  image-rendering: pixelated;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
