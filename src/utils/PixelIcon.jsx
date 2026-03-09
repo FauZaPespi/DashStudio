@@ -29,6 +29,21 @@ const icons = {
   chart: (
     <path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zM7 11h2v6H7zm4-4h2v10h-2zm4 6h2v4h-2z"/>
   ),
+  search: (
+    <path d="M10 2h4v2h-4zm4 2h2v2h-2zm2 2h2v4h-2zm-10 0H6V4h2zm-2-2H4v2H2V4h4zm-4 6H2v4h2zm2 4H4v2h2zm2 2H6v2h4v-2H8zm4 0v2h2v-2h-2zm2-2h2v-2h2v2h-2v2h-2v2h-2v-2h2v-2zm2-2h2v-2h-2v2z"/>
+  ),
+  close: (
+    <path d="M4 4h2v2H4zm2 2h2v2H6zm2 2h2v2H8zm2 2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2zM8 14h2v2H8zm-4 4h2v2H4zm2-2h2v2H6zm8 2h2v2h-2zm-2-2h2v2h-2z"/>
+  ),
+  info: (
+    <path d="M9 2h6v2H9zm6 2h2v2h-2zM7 4h2v2H7zM5 6h2v2H5zm14 0h-2v2h2zm-2 2h-2v2h2zm0 8h2v2h-2zM5 16h2v-2H5zm2-6H5v6h2zm12 0h-2v6h2zM9 20h6v2H9zM7 18h2v2H7zm8 0h2v2h-2zM11 8h2v8h-2zm-2 2H7v2h2v-2zm4 0h2v2h-2z"/>
+  ),
+  warning: (
+    <path d="M11 2h2v2h-2zm2 2h2v2h-2zM9 4H7v2h2zm4 4h2V6h-2zm-6 0H7V6H5v2h2zm-4 4H3v2h2zm14-4h-2v4h2zm-2 4h2v2h-2zM3 12H1v2h2zm18 0h-2v2h2zm-2 2h2v2h-2zM1 14h2v2H1zm20 0h-2v4h-2v2h4zm-4 4H3v2h14zm-16 0H1v2h2zM11 6h2v6h-2zm0 8h2v2h-2z"/>
+  ),
+  check: (
+    <path d="M2 12h2v2H2zm2 2h2v2H4zm2 2h2v2H6zm2-2h2v2H8zm2-2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2z"/>
+  ),
 };
 
 export function PixelIcon({ name, className = '', size = 24, style = {} }) {
