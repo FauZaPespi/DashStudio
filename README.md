@@ -397,7 +397,335 @@ import { PixelIcon } from 'dashstudio';
 | `className` | string | `''`    | Additional CSS class                                         |
 | `style`     | object | `{}`    | Additional inline styles                                     |
 
-Available icons: `user`, `clipboard`, `eye`, `checkbox`, `settings`, `file`, `terminal`, `chart`.
+Available icons: `user`, `clipboard`, `eye`, `checkbox`, `settings`, `file`, `terminal`, `chart`, `search`, `close`, `info`, `warning`, `check`.
+
+---
+
+## Forms
+
+### Label
+
+A standalone form label with optional required marker.
+
+```jsx
+import { Label } from 'dashstudio';
+
+<Label label="Username" htmlFor="username" required />
+```
+
+| Prop       | Type    | Default | Description                          |
+|------------|---------|---------|--------------------------------------|
+| `label`    | string  | required | Display text                        |
+| `htmlFor`  | string  | —       | Associated input `id`                |
+| `required` | boolean | `false` | Shows a red asterisk when true       |
+
+---
+
+### Input
+
+A labeled text input with error and disabled states.
+
+```jsx
+import { Input } from 'dashstudio';
+
+<Input
+  label="Email"
+  type="email"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  error="Invalid email address"
+  required
+/>
+```
+
+| Prop          | Type     | Default  | Description                          |
+|---------------|----------|----------|--------------------------------------|
+| `label`       | string   | —        | Field label                          |
+| `type`        | string   | `'text'` | HTML input type                      |
+| `value`       | string   | required | Controlled value                     |
+| `onChange`    | function | required | Change handler                       |
+| `error`       | string   | —        | Error message shown below the input  |
+| `disabled`    | boolean  | `false`  | Disables the input                   |
+| `required`    | boolean  | `false`  | Marks the label as required          |
+| `placeholder` | string   | `''`     | Placeholder text                     |
+
+---
+
+### Select
+
+A labeled dropdown with error and disabled states.
+
+```jsx
+import { Select } from 'dashstudio';
+
+<Select
+  label="Framework"
+  value={val}
+  onChange={(e) => setVal(e.target.value)}
+  options={[
+    { value: 'react', label: 'React' },
+    { value: 'vue', label: 'Vue' },
+  ]}
+/>
+```
+
+| Prop       | Type     | Default | Description                                  |
+|------------|----------|---------|----------------------------------------------|
+| `label`    | string   | —       | Field label                                  |
+| `options`  | array    | `[]`    | `{ value, label }` objects                   |
+| `value`    | string   | required | Controlled value                            |
+| `onChange` | function | required | Change handler                              |
+| `error`    | string   | —       | Error message shown below the select         |
+| `disabled` | boolean  | `false` | Disables the select                          |
+| `required` | boolean  | `false` | Marks the label as required                  |
+
+---
+
+### SearchBox
+
+A text input with a search icon and an optional clear button.
+
+```jsx
+import { SearchBox } from 'dashstudio';
+
+<SearchBox
+  value={query}
+  onChange={(e) => setQuery(e.target.value)}
+  onClear={() => setQuery('')}
+  placeholder="Search components…"
+/>
+```
+
+| Prop          | Type     | Default       | Description                                    |
+|---------------|----------|---------------|------------------------------------------------|
+| `value`       | string   | required      | Controlled value                               |
+| `onChange`    | function | required      | Change handler                                 |
+| `onClear`     | function | —             | Called when the clear button is clicked; hides the button when omitted |
+| `placeholder` | string   | `'Search…'`  | Placeholder text                               |
+
+---
+
+### Checkbox
+
+A controlled checkbox with a pixel-art check indicator.
+
+```jsx
+import { Checkbox } from 'dashstudio';
+
+<Checkbox
+  label="Enable notifications"
+  checked={checked}
+  onChange={(e) => setChecked(e.target.checked)}
+/>
+```
+
+| Prop       | Type     | Default | Description                  |
+|------------|----------|---------|------------------------------|
+| `label`    | string   | —       | Display text                 |
+| `checked`  | boolean  | required | Controlled state            |
+| `onChange` | function | required | Change handler              |
+| `disabled` | boolean  | `false` | Disables the checkbox        |
+
+---
+
+### Radio
+
+A controlled radio button.
+
+```jsx
+import { Radio } from 'dashstudio';
+
+<Radio
+  label="Option A"
+  name="group"
+  value="a"
+  checked={selected === 'a'}
+  onChange={() => setSelected('a')}
+/>
+```
+
+| Prop       | Type     | Default | Description                                       |
+|------------|----------|---------|---------------------------------------------------|
+| `label`    | string   | —       | Display text                                      |
+| `name`     | string   | required | Input group name                                 |
+| `value`    | string   | required | Value for this option                            |
+| `checked`  | boolean  | required | Controlled state                                 |
+| `onChange` | function | required | Change handler                                   |
+| `disabled` | boolean  | `false` | Disables the radio                               |
+
+---
+
+### FileInput
+
+A styled file picker with selected filename display.
+
+```jsx
+import { FileInput } from 'dashstudio';
+
+<FileInput
+  label="Upload config"
+  accept=".json,.yaml"
+  multiple
+  onChange={(e) => console.log(e.target.files)}
+/>
+```
+
+| Prop       | Type     | Default | Description                                      |
+|------------|----------|---------|--------------------------------------------------|
+| `label`    | string   | —       | Field label                                      |
+| `accept`   | string   | —       | MIME types or extensions (`".json,.yaml"`)       |
+| `multiple` | boolean  | `false` | Allows multiple file selection                   |
+| `onChange` | function | —       | Called with the native change event              |
+| `disabled` | boolean  | `false` | Disables the trigger button                      |
+| `error`    | string   | —       | Error message shown below                        |
+
+---
+
+### Button
+
+A styled button with variant and size options.
+
+```jsx
+import { Button } from 'dashstudio';
+
+<Button variant="primary" size="md" onClick={() => {}}>
+  Save
+</Button>
+```
+
+| Prop       | Type     | Default     | Description                                          |
+|------------|----------|-------------|------------------------------------------------------|
+| `variant`  | string   | `'primary'` | `'primary'` \| `'secondary'` \| `'danger'`          |
+| `size`     | string   | `'md'`      | `'sm'` \| `'md'` \| `'lg'`                          |
+| `disabled` | boolean  | `false`     | Disables the button                                  |
+| `type`     | string   | `'button'`  | HTML button type                                     |
+| `onClick`  | function | —           | Click handler                                        |
+| `children` | node     | required    | Button content                                       |
+
+---
+
+## Interaction
+
+### ProgressBar
+
+A labeled progress bar with optional value display and custom accent color.
+
+```jsx
+import { ProgressBar } from 'dashstudio';
+
+<ProgressBar label="CPU Usage" value={72} showValue accent="#69F0AE" />
+```
+
+| Prop        | Type    | Default         | Description                                  |
+|-------------|---------|-----------------|----------------------------------------------|
+| `value`     | number  | `0`             | Fill percentage (0–100)                      |
+| `label`     | string  | —               | Label shown above the track                  |
+| `showValue` | boolean | `false`         | Shows the numeric percentage when true       |
+| `accent`    | string  | theme accent    | Fill color; overrides the theme accent       |
+
+---
+
+### Toggle
+
+A sliding toggle switch, theme-aware.
+
+```jsx
+import { Toggle } from 'dashstudio';
+
+<Toggle
+  label="Dark mode"
+  checked={enabled}
+  onChange={(e) => setEnabled(e.target.checked)}
+/>
+```
+
+| Prop       | Type     | Default | Description                  |
+|------------|----------|---------|------------------------------|
+| `checked`  | boolean  | required | Controlled state            |
+| `onChange` | function | required | Change handler              |
+| `label`    | string   | —       | Display text                 |
+| `disabled` | boolean  | `false` | Disables the toggle          |
+
+---
+
+### Tabs / TabPanel
+
+A tab navigation bar with swappable content panels.
+
+```jsx
+import { Tabs, TabPanel } from 'dashstudio';
+
+<Tabs
+  tabs={[{ id: 'a', label: 'Overview' }, { id: 'b', label: 'Details' }]}
+  activeTab={active}
+  onTabChange={setActive}
+>
+  <TabPanel id="a" activeTab={active}>Overview content</TabPanel>
+  <TabPanel id="b" activeTab={active}>Details content</TabPanel>
+</Tabs>
+```
+
+**Tabs**
+
+| Prop          | Type     | Default | Description                                        |
+|---------------|----------|---------|----------------------------------------------------|
+| `tabs`        | array    | `[]`    | Tab descriptors: `{ id, label }`                   |
+| `activeTab`   | string   | required | Id of the currently active tab                    |
+| `onTabChange` | function | required | Called with the tab id when a tab is clicked      |
+| `children`    | node     | —       | `TabPanel` children                                |
+
+**TabPanel**
+
+| Prop        | Type   | Default  | Description                              |
+|-------------|--------|----------|------------------------------------------|
+| `id`        | string | required | Must match a tab id                     |
+| `activeTab` | string | required | The currently active tab id; panel only renders when `id === activeTab` |
+| `children`  | node   | —        | Panel content                            |
+
+---
+
+### Badge
+
+A small status label with color variants and an optional dot indicator.
+
+```jsx
+import { Badge } from 'dashstudio';
+
+<Badge label="live" variant="success" dot />
+```
+
+| Prop      | Type    | Default     | Description                                                          |
+|-----------|---------|-------------|----------------------------------------------------------------------|
+| `label`   | string  | required    | Display text                                                         |
+| `variant` | string  | `'neutral'` | `'info'` \| `'success'` \| `'warning'` \| `'danger'` \| `'neutral'` |
+| `dot`     | boolean | `false`     | Shows a filled dot before the label                                  |
+
+---
+
+### Alert
+
+A dismissible alert banner with variant-appropriate icon.
+
+```jsx
+import { Alert } from 'dashstudio';
+
+<Alert
+  variant="warning"
+  title="Heads up"
+  dismissible
+  onDismiss={() => setVisible(false)}
+>
+  Your session expires in 5 minutes.
+</Alert>
+```
+
+| Prop          | Type     | Default  | Description                                                  |
+|---------------|----------|----------|--------------------------------------------------------------|
+| `variant`     | string   | `'info'` | `'info'` \| `'warning'` \| `'error'` \| `'success'`        |
+| `title`       | string   | —        | Bold heading text                                            |
+| `children`    | node     | —        | Body message                                                 |
+| `dismissible` | boolean  | `false`  | Shows a close button when true                               |
+| `onDismiss`   | function | —        | Called when the close button is clicked                      |
 
 ---
 
@@ -413,6 +741,18 @@ DashStudio is built around three constraints:
 
 ---
 
+## Demo
+
+Run the component gallery locally:
+
+```bash
+npm run demo
+```
+
+This starts a Vite dev server serving `demo/index.html`. The demo has five sections (Widgets, Charts, Sidebar, Formulaires, Interaction) navigated via the sidebar. No build step is required.
+
+---
+
 ## Contributing
 
 DashStudio is open source. Pull requests are welcome.
@@ -423,7 +763,7 @@ Repository: https://codeberg.org/fauza/DashStudio
 To contribute:
 
 1. Fork the repository on Codeberg.
-2. Create a branch from `main`.
+2. Create a branch from `master`.
 3. Follow Conventional Commits for commit messages.
 4. Open a pull request with a clear description of the change and any relevant context.
 
