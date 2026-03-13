@@ -50,3 +50,5 @@ export { Alert } from './components/interaction/Alert';
 // Overlay
 export { Modal, ConfirmationModal } from './components/overlay/Modal';
 export { ToastProvider, useToast } from './components/overlay/Toast';
+export { FilePreviewModal } from './components/overlay/FilePreviewModal';
+export { ShareModal } from './components/overlay/ShareModal';
