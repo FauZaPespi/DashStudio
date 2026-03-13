@@ -58,3 +58,7 @@ export { Breadcrumb } from './components/navigation/Breadcrumb';
 
 // Upload
 export { UploadZone } from './components/upload/UploadZone';
+
+// Chat
+export { ChatMessage } from './components/chat/ChatMessage';
+export { ChatInput } from './components/chat/ChatInput';
