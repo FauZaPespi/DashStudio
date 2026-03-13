@@ -52,3 +52,9 @@ export { Modal, ConfirmationModal } from './components/overlay/Modal';
 export { ToastProvider, useToast } from './components/overlay/Toast';
 export { FilePreviewModal } from './components/overlay/FilePreviewModal';
 export { ShareModal } from './components/overlay/ShareModal';
+
+// Navigation
+export { Breadcrumb } from './components/navigation/Breadcrumb';
+
+// Upload
+export { UploadZone } from './components/upload/UploadZone';
