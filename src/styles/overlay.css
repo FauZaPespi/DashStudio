@@ -1,0 +1,201 @@
+/* ── Modal Backdrop ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* ── Modal Panel ── */
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  width: 100%;
+  max-width: 480px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.modal--danger {
+  border-color: var(--accent);
+}
+
+/* ── Modal Header ── */
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--grid) * 1.5) calc(var(--grid) * 2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.modal__title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modal__close:hover {
+  color: var(--text);
+}
+
+/* ── Modal Body ── */
+.modal__body {
+  padding: calc(var(--grid) * 2);
+  overflow-y: auto;
+  flex: 1;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ── Modal Footer ── */
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(var(--grid) * 1);
+  padding: calc(var(--grid) * 1.5) calc(var(--grid) * 2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* ── ConfirmationModal ── */
+.confirmation-modal__message {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.confirmation-modal__message--danger {
+  color: #FF5252;
+}
+
+/* ── Toast Container ── */
+.toast-container {
+  position: fixed;
+  bottom: calc(var(--grid) * 2.5);
+  right: calc(var(--grid) * 2.5);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--grid) * 1);
+  width: 320px;
+  pointer-events: none;
+}
+
+/* ── Toast Item ── */
+.toast {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  padding: calc(var(--grid) * 1.5);
+  pointer-events: all;
+}
+
+.toast__header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--grid) * 1);
+}
+
+.toast__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.toast__title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.toast__close:hover {
+  color: var(--text);
+}
+
+.toast__message {
+  margin-top: calc(var(--grid) * 0.75);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ── Toast type modifiers ── */
+.toast--info {
+  border-left-color: #18FFFF;
+  color: var(--text);
+}
+
+.toast--info .toast__icon,
+.toast--info .toast__title {
+  color: #18FFFF;
+}
+
+.toast--success {
+  border-left-color: #69F0AE;
+  color: var(--text);
+}
+
+.toast--success .toast__icon,
+.toast--success .toast__title {
+  color: #69F0AE;
+}
+
+.toast--warning {
+  border-left-color: #FFD740;
+  color: var(--text);
+}
+
+.toast--warning .toast__icon,
+.toast--warning .toast__title {
+  color: #FFD740;
+}
+
+.toast--error {
+  border-left-color: #FF5252;
+  color: var(--text);
+}
+
+.toast--error .toast__icon,
+.toast--error .toast__title {
+  color: #FF5252;
+}

@@ -46,3 +46,7 @@ export { Toggle } from './components/interaction/Toggle';
 export { Tabs, TabPanel } from './components/interaction/Tabs';
 export { Badge } from './components/interaction/Badge';
 export { Alert } from './components/interaction/Alert';
+
+// Overlay
+export { Modal, ConfirmationModal } from './components/overlay/Modal';
+export { ToastProvider, useToast } from './components/overlay/Toast';

@@ -374,6 +374,17 @@
   background: var(--card);
 }
 
+.btn--ghost {
+  background: none;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
 .btn--danger {
   background: #FF525215;
   border-color: #FF525240;
