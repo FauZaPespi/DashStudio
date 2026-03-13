@@ -67,3 +67,7 @@ export { ChatInput } from './components/chat/ChatInput';
 export { LoginForm } from './components/auth/LoginForm';
 export { OtpForm } from './components/auth/OtpForm';
 export { ConfirmCode } from './components/auth/ConfirmCode';
+
+// Notes
+export { NoteCard } from './components/notes/NoteCard';
+export { NoteGrid } from './components/notes/NoteGrid';
