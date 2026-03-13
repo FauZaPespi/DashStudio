@@ -729,6 +729,855 @@ import { Alert } from 'dashstudio';
 
 ---
 
+## Overlay
+
+### Modal
+
+A centered modal dialog with backdrop overlay.
+
+```jsx
+import { Modal } from 'dashstudio';
+
+<Modal isOpen={show} title="Confirm" onClose={() => setShow(false)}>
+  <p>Content here</p>
+</Modal>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| isOpen | boolean | required | Controls visibility |
+| onClose | function | required | Close handler |
+| title | string | required | Modal title |
+| children | node | - | Body content |
+| footer | node | - | Footer actions |
+
+### ConfirmationModal
+
+A confirmation dialog with cancel/confirm buttons.
+
+```jsx
+import { ConfirmationModal } from 'dashstudio';
+
+<ConfirmationModal
+  isOpen={show}
+  title="Delete Item"
+  message="This cannot be undone."
+  onConfirm={handleDelete}
+  onClose={() => setShow(false)}
+  variant="danger"
+/>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| isOpen | boolean | required | Controls visibility |
+| onClose | function | required | Close handler |
+| title | string | required | Modal title |
+| message | string | required | Confirmation message |
+| onConfirm | function | required | Confirm handler |
+| confirmLabel | string | `'Confirm'` | Confirm button text |
+| cancelLabel | string | `'Cancel'` | Cancel button text |
+| variant | string | `'default'` | `'default'` or `'danger'` |
+
+### ToastProvider / useToast
+
+Toast notification context and hook.
+
+```jsx
+import { ToastProvider, useToast } from 'dashstudio';
+
+function App() {
+  return (
+    <ToastProvider>
+      <Dashboard />
+    </ToastProvider>
+  );
+}
+
+function Dashboard() {
+  const { push } = useToast();
+  push({ type: 'success', title: 'Saved', message: 'Done!' });
+}
+```
+
+### FilePreviewModal
+
+Modal for previewing files with download support.
+
+```jsx
+import { FilePreviewModal } from 'dashstudio';
+
+<FilePreviewModal
+  file={{ name: 'photo.jpg', type: 'image/jpeg', url: '/photo.jpg', size: 1200000 }}
+  isOpen={show}
+  onClose={() => setShow(false)}
+/>
+```
+
+### ShareModal
+
+Modal for creating and managing share links.
+
+```jsx
+import { ShareModal } from 'dashstudio';
+
+<ShareModal
+  isOpen={show}
+  onClose={() => setShow(false)}
+  onCreateLink={createLink}
+  onDeleteLink={deleteLink}
+  links={shareLinks}
+/>
+```
+
+---
+
+## Navigation
+
+### Breadcrumb
+
+Navigation breadcrumb component.
+
+```jsx
+import { Breadcrumb } from 'dashstudio';
+
+<Breadcrumb items={[
+  { label: 'Home', onClick: () => navigate('/') },
+  { label: 'Products', onClick: () => navigate('/products') },
+  { label: 'Item #123' }
+]} />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| items | array | required | `{ label, onClick? }` objects |
+
+---
+
+## Upload
+
+### UploadZone
+
+Drag-and-drop file upload zone.
+
+```jsx
+import { UploadZone } from 'dashstudio';
+
+<UploadZone
+  onUpload={(files) => handleFiles(files)}
+  accept=".jpg,.png"
+  multiple
+/>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| onUpload | function | required | Called with File[] |
+| accept | string | - | MIME types to accept |
+| multiple | boolean | true | Allow multiple files |
+| disabled | boolean | false | Disable zone |
+| children | node | - | Custom content |
+
+---
+
+## Chat
+
+### ChatMessage
+
+Chat message bubble with markdown support.
+
+```jsx
+import { ChatMessage } from 'dashstudio';
+
+<ChatMessage role="assistant" content="Hello! Try **bold** and `code`." />
+<ChatMessage role="user" content="Got it!" />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| role | string | required | `'user'` or `'assistant'` |
+| content | string | required | Message text |
+| avatar | string | - | Avatar image URL |
+
+### ChatInput
+
+Auto-resizing chat input.
+
+```jsx
+import { ChatInput } from 'dashstudio';
+
+<ChatInput
+  onSubmit={(msg) => send(msg)}
+  placeholder="Type a message..."
+/>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| onSubmit | function | required | Called with message |
+| disabled | boolean | false | Disable input |
+| placeholder | string | - | Placeholder text |
+
+---
+
+## Auth
+
+### LoginForm
+
+Login form with username and password.
+
+```jsx
+import { LoginForm } from 'dashstudio';
+
+<LoginForm
+  onSubmit={({ username, password }) => login(username, password)}
+  loading={isLoading}
+  error={loginError}
+/>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| onSubmit | function | required | Called with { username, password } |
+| loading | boolean | false | Loading state |
+| error | string | - | Error message |
+| usernameLabel | string | `'Username'` | Username label |
+| passwordLabel | string | `'Password'` | Password label |
+
+### OtpForm
+
+6-digit OTP input form.
+
+```jsx
+import { OtpForm } from 'dashstudio';
+
+<OtpForm
+  onSubmit={(otp) => verify(otp)}
+  onResend={resendCode}
+/>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| onSubmit | function | required | Called with OTP string |
+| onResend | function | - | Resend handler |
+| loading | boolean | false | Loading state |
+| error | string | - | Error message |
+
+### ConfirmCode
+
+Verification code display.
+
+```jsx
+import { ConfirmCode } from 'dashstudio';
+
+<ConfirmCode code="AB3-994" status="confirmed" />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| code | string | required | Code to display |
+| status | string | required | `'waiting'`, `'confirmed'`, or `'error'` |
+
+---
+
+## Notes
+
+### NoteCard
+
+Inline-editable note card.
+
+```jsx
+import { NoteCard } from 'dashstudio';
+
+<NoteCard
+  note={{ id: '1', title: 'Shopping', content: 'Eggs, milk', pinned: false }}
+  onUpdate={(id, data) => update(id, data)}
+  onDelete={(id) => remove(id)}
+  onPin={(id) => togglePin(id)}
+/>
+```
+
+### NoteGrid
+
+Grid layout for note cards.
+
+```jsx
+import { NoteGrid } from 'dashstudio';
+
+<NoteGrid notes={notes} onCreate={createNote}>
+  {notes.map(n => <NoteCard key={n.id} note={n} ... />)}
+</NoteGrid>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| notes | array | - | Notes array (for count) |
+| onCreate | function | required | Create handler |
+| children | node | - | Note cards |
+
+---
+
+## Widgets (Extended)
+
+### TimeWidget
+
+Self-contained clock widget.
+
+```jsx
+import { TimeWidget } from 'dashstudio';
+
+<TimeWidget />
+```
+
+### DiskWidget
+
+Disk usage display.
+
+```jsx
+import { DiskWidget } from 'dashstudio';
+
+<DiskWidget used={42000000000} total={100000000000} />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| used | number | required | Used bytes |
+| total | number | required | Total bytes |
+| label | string | `'Disk'` | Display label |
+
+### RamWidget
+
+RAM usage display.
+
+```jsx
+import { RamWidget } from 'dashstudio';
+
+<RamWidget used={8589934592} total={17179869184} />
+```
+
+### UptimeWidget
+
+System uptime display.
+
+```jsx
+import { UptimeWidget } from 'dashstudio';
+
+<UptimeWidget seconds={345600} />
+```
+
+### WeatherWidget
+
+Weather display from Open-Meteo API.
+
+```jsx
+import { WeatherWidget } from 'dashstudio';
+
+<WeatherWidget lat={48.8566} lon={2.3522} location="Paris" />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| lat | number | required | Latitude |
+| lon | number | required | Longitude |
+| location | string | - | Display name |
+| unit | string | `'celsius'` | `'celsius'` or `'fahrenheit'` |
+
+### DockerServicesWidget
+
+Docker services display.
+
+```jsx
+import { DockerServicesWidget } from 'dashstudio';
+
+<DockerServicesWidget services={services} onRefresh={fetchServices} />
+```
+
+### AppStatusWidget
+
+Application health display.
+
+```jsx
+import { AppStatusWidget } from 'dashstudio';
+
+<AppStatusWidget apps={[{ name: 'API', status: 'up', latency: 45 }]} />
+```
+
+### MetricGauge
+
+Generic metric gauge.
+
+```jsx
+import { MetricGauge } from 'dashstudio';
+
+<MetricGauge used={4500} total={10000} label="API Usage" unit="tokens" />
+```
+
+### UnderConstruction
+
+"Under construction" display.
+
+```jsx
+import { UnderConstruction } from 'dashstudio';
+
+<UnderConstruction />
+```
+
+### MonitorWidget
+
+URL monitoring widget.
+
+```jsx
+import { MonitorWidget } from 'dashstudio';
+
+<MonitorWidget monitors={monitors} onAdd={addUrl} onDelete={del} onToggle={toggle} />
+```
+
+### ContainerRow
+
+Docker container row.
+
+```jsx
+import { ContainerRow } from 'dashstudio';
+
+<ContainerRow container={container} onStart={start} onStop={stop} onRestart={restart} />
+```
+
+---
+
+## Overlay
+
+### Modal
+
+A centered modal dialog with backdrop overlay.
+
+```jsx
+import { Modal } from 'dashstudio';
+
+<Modal isOpen={show} title="Title" onClose={() => setShow(false)}>
+  <p>Content</p>
+</Modal>
+```
+
+| Prop        | Type     | Default | Description                        |
+|-------------|----------|---------|------------------------------------|
+| isOpen      | boolean  | required | Controls modal visibility          |
+| onClose     | function | required | Close handler                      |
+| title       | string   | required | Modal header title                 |
+| children    | node     | —       | Modal body content                 |
+| footer      | node     | —       | Modal footer actions               |
+
+### ConfirmationModal
+
+A confirmation dialog with cancel/confirm buttons.
+
+```jsx
+import { ConfirmationModal } from 'dashstudio';
+
+<ConfirmationModal
+  isOpen={show}
+  title="Delete"
+  message="Are you sure?"
+  onConfirm={handleDelete}
+  onClose={() => setShow(false)}
+  variant="danger"
+/>
+```
+
+| Prop          | Type     | Default     | Description                |
+|---------------|----------|-------------|----------------------------|
+| isOpen        | boolean  | required    | Controls visibility       |
+| onClose       | function | required    | Close handler             |
+| title         | string   | required    | Modal title               |
+| message       | string   | required    | Confirmation message     |
+| onConfirm     | function | required    | Confirm handler           |
+| confirmLabel  | string   | `'Confirm'` | Confirm button text      |
+| cancelLabel   | string   | `'Cancel'`  | Cancel button text        |
+| variant       | string   | `'default'` | `'default'` or `'danger'` |
+
+### ToastProvider / useToast
+
+Toast notification context and hook.
+
+```jsx
+import { ToastProvider, useToast } from 'dashstudio';
+
+function App() {
+  return (
+    <ToastProvider>
+      <Dashboard />
+    </ToastProvider>
+  );
+}
+
+function Dashboard() {
+  const { push } = useToast();
+  push({ type: 'success', title: 'Saved', message: 'Done!' });
+}
+```
+
+### FilePreviewModal
+
+Modal for previewing files with download capability.
+
+```jsx
+import { FilePreviewModal } from 'dashstudio';
+
+<FilePreviewModal
+  file={{ name: 'img.png', type: 'image/png', url: '/file.png', size: 12345 }}
+  isOpen={show}
+  onClose={() => setShow(false)}
+/>
+```
+
+### ShareModal
+
+Modal for creating and managing share links.
+
+```jsx
+import { ShareModal } from 'dashstudio';
+
+<ShareModal
+  isOpen={show}
+  onClose={() => setShow(false)}
+  onCreateLink={({ allowDownload }) => createLink(allowDownload)}
+  onDeleteLink={(id) => deleteLink(id)}
+  links={[{ id: '1', url: '...', expiresAt: '...', allowDownload: true, createdAt: '...' }]}
+/>
+```
+
+---
+
+## Navigation
+
+### Breadcrumb
+
+A navigation breadcrumb showing location hierarchy.
+
+```jsx
+import { Breadcrumb } from 'dashstudio';
+
+<Breadcrumb items={[
+  { label: 'Home', onClick: () => {} },
+  { label: 'Products', onClick: () => {} },
+  { label: 'Item #123' }
+]} />
+```
+
+| Prop    | Type  | Default   | Description              |
+|---------|-------|-----------|--------------------------|
+| items   | array | required  | Array of `{ label, onClick? }` |
+
+---
+
+## Upload
+
+### UploadZone
+
+Drag-and-drop file upload zone.
+
+```jsx
+import { UploadZone } from 'dashstudio';
+
+<UploadZone
+  onUpload={(files) => handleFiles(files)}
+  accept=".jpg,.png"
+  multiple
+/>
+```
+
+| Prop       | Type     | Default | Description                 |
+|------------|----------|---------|-----------------------------|
+| onUpload   | function | required | Called with File[]         |
+| accept     | string   | —       | MIME types to accept       |
+| multiple   | boolean  | `true`  | Allow multiple files       |
+| disabled   | boolean  | `false` | Disable the zone           |
+
+---
+
+## Chat
+
+### ChatMessage
+
+Chat bubble with markdown support.
+
+```jsx
+import { ChatMessage } from 'dashstudio';
+
+<ChatMessage role="assistant" content="Hello, **how** can I help?" />
+<ChatMessage role="user" content="What is `React`?" />
+```
+
+| Prop      | Type                | Default | Description           |
+|-----------|---------------------|---------|-----------------------|
+| role      | `'user'|'assistant'`| required | Message sender       |
+| content   | string              | required | Message text         |
+| avatar    | string              | —       | Avatar image URL     |
+
+### ChatInput
+
+Auto-resizing chat input.
+
+```jsx
+import { ChatInput } from 'dashstudio';
+
+<ChatInput onSubmit={(msg) => send(msg)} placeholder="Type..." />
+```
+
+| Prop          | Type     | Default | Description           |
+|---------------|----------|---------|-----------------------|
+| onSubmit      | function | required | Called with message |
+| disabled      | boolean  | `false` | Disable input         |
+| placeholder   | string   | —       | Placeholder text     |
+
+---
+
+## Auth
+
+### LoginForm
+
+Username/password login form.
+
+```jsx
+import { LoginForm } from 'dashstudio';
+
+<LoginForm
+  onSubmit={({ username, password }) => login(username, password)}
+  loading={isLoading}
+  error={error}
+/>
+```
+
+| Prop           | Type     | Default      | Description           |
+|----------------|----------|--------------|-----------------------|
+| onSubmit       | function | required     | Called with credentials |
+| loading        | boolean  | `false`      | Show loading state    |
+| error          | string   | —            | Error message         |
+| usernameLabel  | string   | `'Username'` | Username field label |
+| passwordLabel  | string   | `'Password'` | Password field label |
+
+### OtpForm
+
+6-digit OTP input form.
+
+```jsx
+import { OtpForm } from 'dashstudio';
+
+<OtpForm
+  onSubmit={(otp) => verify(otp)}
+  onResend={() => resendCode()}
+/>
+```
+
+| Prop      | Type     | Default | Description         |
+|-----------|----------|---------|---------------------|
+| onSubmit  | function | required | Called with OTP   |
+| onResend  | function | —       | Resend handler     |
+| loading   | boolean  | `false` | Loading state      |
+| error     | string   | —       | Error message      |
+
+### ConfirmCode
+
+Verification code display.
+
+```jsx
+import { ConfirmCode } from 'dashstudio';
+
+<ConfirmCode code="AB3-994" status="confirmed" />
+```
+
+| Prop    | Type                          | Default   | Description         |
+|---------|-------------------------------|-----------|---------------------|
+| code    | string                        | required  | Verification code   |
+| status  | `'waiting'|'confirmed'|'error'` | required | Current status     |
+
+---
+
+## Notes
+
+### NoteCard
+
+Inline-editable note card.
+
+```jsx
+import { NoteCard } from 'dashstudio';
+
+<NoteCard
+  note={{ id: '1', title: 'Title', content: 'Note', pinned: false }}
+  onUpdate={(id, data) => update(id, data)}
+  onDelete={(id) => remove(id)}
+  onPin={(id) => togglePin(id)}
+/>
+```
+
+### NoteGrid
+
+Grid layout for notes.
+
+```jsx
+import { NoteGrid } from 'dashstudio';
+
+<NoteGrid notes={notes} onCreate={() => createNote()}>
+  {notes.map(n => <NoteCard key={n.id} note={n} ... />)}
+</NoteGrid>
+```
+
+| Prop       | Type     | Default | Description          |
+|------------|----------|---------|----------------------|
+| notes      | array    | —       | Notes array          |
+| onCreate   | function | required | Create handler       |
+| children   | node     | —       | Note cards           |
+
+---
+
+## Widgets (Extended)
+
+### TimeWidget
+
+Self-contained clock showing current time and date.
+
+```jsx
+import { TimeWidget } from 'dashstudio';
+
+<TimeWidget />
+```
+
+### DiskWidget
+
+Disk usage display with progress bar.
+
+```jsx
+import { DiskWidget } from 'dashstudio';
+
+<DiskWidget used={42000000000} total={100000000000} label="Disk" />
+```
+
+| Prop   | Type   | Default | Description     |
+|--------|--------|---------|-----------------|
+| used   | number | required | Used bytes     |
+| total  | number | required | Total bytes    |
+| label  | string | `'Disk'` | Display label |
+
+### RamWidget
+
+RAM usage display with progress bar.
+
+```jsx
+import { RamWidget } from 'dashstudio';
+
+<RamWidget used={8589934592} total={17179869184} />
+```
+
+### UptimeWidget
+
+System uptime display.
+
+```jsx
+import { UptimeWidget } from 'dashstudio';
+
+<UptimeWidget seconds={345600} />
+<UptimeWidget uptime="4d 0h 0m" />
+```
+
+| Prop    | Type   | Default | Description         |
+|---------|--------|---------|---------------------|
+| seconds | number | —       | Uptime in seconds   |
+| uptime  | string | —       | Pre-formatted string |
+
+### WeatherWidget
+
+Weather display from Open-Meteo API.
+
+```jsx
+import { WeatherWidget } from 'dashstudio';
+
+<WeatherWidget lat={48.8566} lon={2.3522} location="Paris" unit="celsius" />
+```
+
+| Prop       | Type                    | Default    | Description          |
+|------------|-------------------------|------------|----------------------|
+| lat        | number                  | required   | Latitude             |
+| lon        | number                  | required   | Longitude            |
+| location   | string                  | —          | Display name         |
+| unit       | `'celsius'|'fahrenheit'`| `'celsius'`| Temperature unit    |
+
+### DockerServicesWidget
+
+Docker services/containers display.
+
+```jsx
+import { DockerServicesWidget } from 'dashstudio';
+
+<DockerServicesWidget
+  services={[{ name: 'nginx', state: 'running', image: 'nginx:latest' }]}
+  onRefresh={fetchServices}
+/>
+```
+
+### AppStatusWidget
+
+Application health display.
+
+```jsx
+import { AppStatusWidget } from 'dashstudio';
+
+<AppStatusWidget
+  apps={[{ name: 'API', status: 'up', latency: 45 }]}
+/>
+```
+
+### MetricGauge
+
+Generic metric gauge.
+
+```jsx
+import { MetricGauge } from 'dashstudio';
+
+<MetricGauge used={4500} total={10000} label="API Usage" unit="tokens" />
+```
+
+### UnderConstruction
+
+"Under construction" display.
+
+```jsx
+import { UnderConstruction } from 'dashstudio';
+
+<UnderConstruction />
+```
+
+### MonitorWidget
+
+URL monitoring widget with history sparkline.
+
+```jsx
+import { MonitorWidget } from 'dashstudio';
+
+<MonitorWidget
+  monitors={[{ id: '1', url: 'https://example.com', status: 'up', latency: 45, history: [true, true, false] }]}
+  onAdd={(url) => add(url)}
+  onDelete={(id) => remove(id)}
+  onToggle={(id) => toggle(id)}
+/>
+```
+
+### ContainerRow
+
+Single Docker container row with actions.
+
+```jsx
+import { ContainerRow } from 'dashstudio';
+
+<ContainerRow
+  container={{ id: 'abc', name: 'nginx', state: 'running', image: 'nginx:latest', ports: ['80:80'] }}
+  onStart={(id) => start(id)}
+  onStop={(id) => stop(id)}
+  onRestart={(id) => restart(id)}
+/>
+```
+
+---
+
 ## Design Philosophy
 
 DashStudio is built around three constraints:
