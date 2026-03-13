@@ -1,0 +1,190 @@
+/* ===== TimeWidget ===== */
+.time-widget {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: calc(var(--grid) * 2);
+}
+
+.time-widget__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.time-widget__title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.time-widget__time {
+  font-family: var(--font-mono, monospace);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.time-widget__date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== DiskWidget ===== */
+.disk-widget {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: calc(var(--grid) * 2);
+}
+
+.disk-widget__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.disk-widget__label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex: 1;
+}
+
+.disk-widget__percent {
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  color: var(--accent);
+}
+
+.disk-widget__usage {
+  font-size: 13px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+/* ===== RamWidget ===== */
+.ram-widget {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: calc(var(--grid) * 2);
+}
+
+.ram-widget__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ram-widget__label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex: 1;
+}
+
+.ram-widget__percent {
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  color: var(--accent);
+}
+
+.ram-widget__usage {
+  font-size: 13px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+/* ===== UptimeWidget ===== */
+.uptime-widget {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: calc(var(--grid) * 2);
+}
+
+.uptime-widget__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+}
+
+.uptime-widget__title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.uptime-widget__value {
+  font-family: var(--font-mono, monospace);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.03em;
+}
+
+/* ===== WeatherWidget ===== */
+.weather-widget {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: calc(var(--grid) * 2);
+}
+
+.weather-widget__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.weather-widget__title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.weather-widget__loading {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.weather-widget__error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.weather-widget__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.weather-widget__temp {
+  font-family: var(--font-mono, monospace);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.weather-widget__condition {
+  font-size: 13px;
+  color: var(--text-muted);
+}

@@ -71,3 +71,10 @@ export { ConfirmCode } from './components/auth/ConfirmCode';
 // Notes
 export { NoteCard } from './components/notes/NoteCard';
 export { NoteGrid } from './components/notes/NoteGrid';
+
+// Widgets (extended)
+export { TimeWidget } from './components/widgets/TimeWidget';
+export { DiskWidget } from './components/widgets/DiskWidget';
+export { RamWidget } from './components/widgets/RamWidget';
+export { UptimeWidget } from './components/widgets/UptimeWidget';
+export { WeatherWidget } from './components/widgets/WeatherWidget';
