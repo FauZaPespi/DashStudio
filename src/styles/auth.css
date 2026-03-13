@@ -1,0 +1,197 @@
+/* ── LoginForm ── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--grid) * 2);
+}
+
+.login-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--grid) * 1.5);
+}
+
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form__error {
+  background: #FF525215;
+  border: 1px solid #FF525240;
+  padding: calc(var(--grid) * 1) calc(var(--grid) * 1.5);
+}
+
+.login-form__error-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #FF5252;
+}
+
+.login-form__actions {
+  display: flex;
+  align-items: center;
+}
+
+.login-form__actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── OtpForm ── */
+.otp-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--grid) * 2);
+}
+
+.otp-form__inputs {
+  display: flex;
+  gap: calc(var(--grid) * 1);
+}
+
+.otp-form__digit {
+  width: 40px;
+  height: 48px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.otp-form__digit:focus {
+  border-color: var(--accent);
+}
+
+.otp-form__digit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.otp-form__digit--error {
+  border-color: #FF5252;
+}
+
+.otp-form__error {
+  background: #FF525215;
+  border: 1px solid #FF525240;
+  padding: calc(var(--grid) * 1) calc(var(--grid) * 1.5);
+}
+
+.otp-form__error-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #FF5252;
+}
+
+.otp-form__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--grid) * 2);
+}
+
+.otp-form__resend {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.otp-form__resend:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.otp-form__resend:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── ConfirmCode ── */
+.confirm-code {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--grid) * 1.5);
+  padding: calc(var(--grid) * 2);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.confirm-code__display {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text);
+  transition: color 0.15s;
+}
+
+.confirm-code__status {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--grid) * 0.75);
+}
+
+.confirm-code__icon {
+  display: flex;
+  align-items: center;
+}
+
+.confirm-code__message {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Status variants */
+.confirm-code--waiting .confirm-code__display {
+  color: var(--text);
+}
+
+.confirm-code--waiting .confirm-code__icon,
+.confirm-code--waiting .confirm-code__message {
+  color: var(--text-muted);
+}
+
+.confirm-code--confirmed {
+  border-color: #4CAF5040;
+  background: #4CAF5010;
+}
+
+.confirm-code--confirmed .confirm-code__display {
+  color: #4CAF50;
+}
+
+.confirm-code--confirmed .confirm-code__icon,
+.confirm-code--confirmed .confirm-code__message {
+  color: #4CAF50;
+}
+
+.confirm-code--error {
+  border-color: #FF525240;
+  background: #FF525210;
+}
+
+.confirm-code--error .confirm-code__display {
+  color: #FF5252;
+}
+
+.confirm-code--error .confirm-code__icon,
+.confirm-code--error .confirm-code__message {
+  color: #FF5252;
+}

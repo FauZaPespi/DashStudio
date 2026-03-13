@@ -62,3 +62,8 @@ export { UploadZone } from './components/upload/UploadZone';
 // Chat
 export { ChatMessage } from './components/chat/ChatMessage';
 export { ChatInput } from './components/chat/ChatInput';
+
+// Auth
+export { LoginForm } from './components/auth/LoginForm';
+export { OtpForm } from './components/auth/OtpForm';
+export { ConfirmCode } from './components/auth/ConfirmCode';
